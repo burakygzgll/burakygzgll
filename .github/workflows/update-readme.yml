@@ -1,0 +1,50 @@
+# .github/workflows/update-readme.yml
+# Keeps the "Recent public repositories" section of README.md fresh using the GitHub API.
+# Uses the built-in GITHUB_TOKEN (no external secrets required).
+# Note: GitHub disables scheduled workflows after 60 days of repo inactivity.
+# Do not add artificial keepalive commits (ToS risk) — just click "Run workflow" if paused.
+name: Update README
+
+on:
+  schedule:
+    - cron: "0 */12 * * *" # every 12 hours
+  workflow_dispatch:       # manual trigger from the Actions tab
+  push:
+    branches: [ main ]     # update this if your default branch is not 'main'
+    paths:
+      - "scripts/update_readme.mjs"
+      - ".github/workflows/update-readme.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Sync recent repositories into README
+        env:
+          GITHUB_USERNAME: burakygzgll
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MAX_REPOS: "5"
+        run: node scripts/update_readme.mjs
+
+      - name: Commit updated README if changed
+        run: |
+          if git diff --quiet README.md; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "chore: sync recent repositories in README"
+          git push
