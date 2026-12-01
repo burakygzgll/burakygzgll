@@ -7,8 +7,8 @@ Electrical & Electronics Engineering senior at **Çankaya University** (expected
 
 ### Featured projects
 
-- **[5.8ghz-2x2-patch-array-hfss-pcb](https://github.com/burakygzgll/5.8ghz-2x2-patch-array-hfss-pcb)** — 5.8 GHz 2×2 corporate-fed microstrip patch antenna array simulated in **Ansys HFSS** & **PyAEDT** (`S11 = -12.77 dB` @ 5.80 GHz; `S11 < -10.5 dB` across FR-4 `εr = 4.2–4.6` tolerance sweeps; FR-4 vs. 0.762 mm Rogers RO4350B trade-off), delivered as a fabrication-ready 68 × 68 mm 2-layer ENIG **KiCad** PCB.
-- **[fm-band-lna-superhet-adc-pc](https://github.com/burakygzgll/fm-band-lna-superhet-adc-pc)** — 88–108 MHz superheterodyne RF front-end & 100 × 80 mm 4-layer mixed-signal **KiCad** PCB (`+13.54 dB` cascaded gain, `S11 < -13.59 dB`, `48.7 dB` image rejection, MAR-6+ LNA with `K > 2.79` to 3 GHz in **Cadence AWR**; 22 kHz OPA1656 anti-aliasing filter at `114.6 dB` SNR in **LTspice**; ESP32-S3 + 24-bit I2S PCM1808 USB-C Python FFT streaming).
+- **[5.8ghz-2x2-patch-array](https://github.com/burakygzgll/5.8ghz-2x2-patch-array)** — 5.8 GHz 2×2 corporate-fed microstrip patch antenna array simulated in **Ansys HFSS** & **PyAEDT** (`S11 = -12.77 dB` @ 5.80 GHz; `S11 < -10.5 dB` across FR-4 `εr = 4.2–4.6` tolerance sweeps; FR-4 vs. 0.762 mm Rogers RO4350B trade-off), delivered as a fabrication-ready 68 × 68 mm 2-layer ENIG **KiCad** PCB.
+- **[fm-superhet-receiver](https://github.com/burakygzgll/fm-superhet-receiver)** — 88–108 MHz superheterodyne RF front-end & 100 × 80 mm 4-layer mixed-signal **KiCad** PCB (`+13.54 dB` cascaded gain, `S11 < -13.59 dB`, `48.7 dB` image rejection, MAR-6+ LNA with `K > 2.79` to 3 GHz in **Cadence AWR**; 22 kHz OPA1656 anti-aliasing filter at `114.6 dB` SNR in **LTspice**; ESP32-S3 + 24-bit I2S PCM1808 USB-C Python FFT streaming).
 - **[e-komponent-mcp](https://github.com/burakygzgll/e-komponent-mcp)** — Open-source 10-tool **TypeScript** MCP server for automated electronic component search, multi-item BOM cost/stock auditing, and local PDF datasheet pinout extraction.
 
 ### Technical stack
@@ -22,8 +22,8 @@ Electrical & Electronics Engineering senior at **Çankaya University** (expected
 ### Recent public repositories
 
 <!-- RECENT-REPOS:START -->
-- **[fm-band-lna-superhet-adc-pc](https://github.com/burakygzgll/fm-band-lna-superhet-adc-pc)** — 88–108 MHz superheterodyne RF front-end & 4-layer mixed-signal ADC PCB (Cadence AWR, LTspice, KiCad, ESP32-S3) (`Python`)
-- **[5.8ghz-2x2-patch-array-hfss-pcb](https://github.com/burakygzgll/5.8ghz-2x2-patch-array-hfss-pcb)** — 5.8 GHz 2×2 corporate-fed microstrip patch antenna array & 2-layer ENIG RF PCB (Ansys HFSS, PyAEDT, KiCad) (`Python`)
+- **[fm-superhet-receiver](https://github.com/burakygzgll/fm-superhet-receiver)** — 88–108 MHz superheterodyne RF front-end & 4-layer mixed-signal ADC PCB (Cadence AWR, LTspice, KiCad, ESP32-S3) (`Python`)
+- **[5.8ghz-2x2-patch-array](https://github.com/burakygzgll/5.8ghz-2x2-patch-array)** — 5.8 GHz 2×2 corporate-fed microstrip patch antenna array & 2-layer ENIG RF PCB (Ansys HFSS, PyAEDT, KiCad) (`Python`)
 - **[e-komponent-mcp](https://github.com/burakygzgll/e-komponent-mcp)** — Open-source MCP server for electronic component search, BOM checks, and PDF datasheet reading (`TypeScript`) · ★ 3
 <!-- RECENT-REPOS:END -->
 
