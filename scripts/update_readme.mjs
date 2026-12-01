@@ -33,6 +33,10 @@ async function fetchRecentRepos() {
 }
 
 const FALLBACK_DESCRIPTIONS = {
+  "fm-band-lna-superhet-adc-pc":
+    "88–108 MHz superheterodyne RF front-end & 4-layer mixed-signal ADC PCB (Cadence AWR, LTspice, KiCad, ESP32-S3)",
+  "5.8ghz-2x2-patch-array-hfss-pcb":
+    "5.8 GHz 2×2 corporate-fed microstrip patch antenna array & 2-layer ENIG RF PCB (Ansys HFSS, PyAEDT, KiCad)",
   "e-komponent-mcp":
     "Open-source MCP server for electronic component search, BOM checks, and PDF datasheet reading",
 };
