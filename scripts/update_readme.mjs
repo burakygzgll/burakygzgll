@@ -1,10 +1,42 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const USERNAME = process.env.GITHUB_USERNAME || "burakygzgll";
 const TOKEN = process.env.GITHUB_TOKEN || "";
 const MAX_REPOS = Number(process.env.MAX_REPOS || 5);
-const README_PATH = resolve(process.cwd(), "README.md");
+const ASSETS_DIR = resolve(process.cwd(), "assets");
+
+const TARGETS = [
+  {
+    file: resolve(process.cwd(), "README.md"),
+    emptyLine: `- Explore all repositories at [github.com/${USERNAME}](https://github.com/${USERNAME}?tab=repositories)`,
+    footer: (date) => `Last synced automatically on ${date}.`,
+  },
+  {
+    file: resolve(process.cwd(), "README.tr.md"),
+    emptyLine: `- Tüm depoları inceleyin: [github.com/${USERNAME}](https://github.com/${USERNAME}?tab=repositories)`,
+    footer: (date) => `Son otomatik senkronizasyon: ${date}.`,
+  },
+];
+
+const STATS_CARDS = [
+  {
+    filename: "stats-dark.svg",
+    url: `https://github-stats-extended.vercel.app/api?username=${USERNAME}&show_icons=true&hide_border=true&theme=dark_github`,
+  },
+  {
+    filename: "stats-light.svg",
+    url: `https://github-stats-extended.vercel.app/api?username=${USERNAME}&show_icons=true&hide_border=true&theme=light_github`,
+  },
+  {
+    filename: "langs-dark.svg",
+    url: `https://github-stats-extended.vercel.app/api/top-langs/?username=${USERNAME}&layout=compact&hide_border=true&theme=dark_github`,
+  },
+  {
+    filename: "langs-light.svg",
+    url: `https://github-stats-extended.vercel.app/api/top-langs/?username=${USERNAME}&layout=compact&hide_border=true&theme=light_github`,
+  },
+];
 
 const headers = {
   Accept: "application/vnd.github+json",
@@ -34,11 +66,11 @@ async function fetchRecentRepos() {
 
 const FALLBACK_DESCRIPTIONS = {
   "fm-superhet-receiver":
-    "88–108 MHz superheterodyne RF front-end & 4-layer mixed-signal ADC PCB (Cadence AWR, LTspice, KiCad, ESP32-S3)",
+    "4-layer 88-108 MHz FM superheterodyne receiver & 24-bit I2S ADC PCB (Cadence AWR, LTspice, KiCad 9, ESP32-S3)",
   "5.8ghz-2x2-patch-array":
-    "5.8 GHz 2×2 corporate-fed microstrip patch antenna array & 2-layer ENIG RF PCB (Ansys HFSS, PyAEDT, KiCad)",
+    "5.8 GHz ISM-band 2x2 corporate-fed microstrip patch antenna array in Ansys HFSS + 2-layer KiCad 9 RF PCB",
   "e-komponent-mcp":
-    "Open-source MCP server for electronic component search, BOM checks, and PDF datasheet reading",
+    "Open-source MCP server for e-komponent.com — part search, landed TRY pricing, BOM costing & PDF datasheet parsing",
 };
 
 function formatRepoLine(repo) {
@@ -63,38 +95,66 @@ function replaceSection(content, startMarker, endMarker, replacement) {
   return `${before}${replacement}${after}`;
 }
 
+async function syncStatsSvgs() {
+  mkdirSync(ASSETS_DIR, { recursive: true });
+  for (const card of STATS_CARDS) {
+    try {
+      const res = await fetch(card.url, {
+        headers: { "User-Agent": `${USERNAME}-profile-updater` },
+      });
+      if (!res.ok) {
+        console.warn(`Skipped ${card.filename}: HTTP ${res.status}`);
+        continue;
+      }
+      const svg = await res.text();
+      if (!svg.includes("<svg")) {
+        console.warn(`Skipped ${card.filename}: non-SVG response`);
+        continue;
+      }
+      const outPath = resolve(ASSETS_DIR, card.filename);
+      const prev = existsSync(outPath) ? readFileSync(outPath, "utf8") : "";
+      if (svg !== prev) {
+        writeFileSync(outPath, svg, "utf8");
+        console.log(`Updated assets/${card.filename}`);
+      }
+    } catch (err) {
+      console.warn(`Skipped ${card.filename}: ${err.message}`);
+    }
+  }
+}
+
 async function main() {
   const repos = await fetchRecentRepos();
-  const readme = readFileSync(README_PATH, "utf8");
-
-  const repoBlock =
-    repos.length > 0
-      ? `\n${repos.map(formatRepoLine).join("\n")}\n`
-      : `\n- Explore all repositories at [github.com/${USERNAME}](https://github.com/${USERNAME}?tab=repositories)\n`;
-
   const updatedDate = new Date().toISOString().slice(0, 10);
-  const footerNote = `Last synced automatically on ${updatedDate}.`;
 
-  let next = replaceSection(
-    readme,
-    "<!-- RECENT-REPOS:START -->",
-    "<!-- RECENT-REPOS:END -->",
-    repoBlock
-  );
+  for (const target of TARGETS) {
+    if (!existsSync(target.file)) continue;
+    const current = readFileSync(target.file, "utf8");
+    const repoBlock =
+      repos.length > 0
+        ? `\n${repos.map(formatRepoLine).join("\n")}\n`
+        : `\n${target.emptyLine}\n`;
 
-  next = replaceSection(
-    next,
-    "<!-- LAST-UPDATED:START -->",
-    "<!-- LAST-UPDATED:END -->",
-    footerNote
-  );
+    let next = replaceSection(
+      current,
+      "<!-- RECENT-REPOS:START -->",
+      "<!-- RECENT-REPOS:END -->",
+      repoBlock
+    );
+    next = replaceSection(
+      next,
+      "<!-- LAST-UPDATED:START -->",
+      "<!-- LAST-UPDATED:END -->",
+      target.footer(updatedDate)
+    );
 
-  if (next !== readme) {
-    writeFileSync(README_PATH, next, "utf8");
-    console.log(`Updated README.md with ${repos.length} repositories.`);
-  } else {
-    console.log("README.md is already up to date.");
+    if (next !== current) {
+      writeFileSync(target.file, next, "utf8");
+      console.log(`Updated ${target.file} with ${repos.length} repositories.`);
+    }
   }
+
+  await syncStatsSvgs();
 }
 
 main().catch((err) => {

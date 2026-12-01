@@ -1,47 +1,90 @@
-### Hi, I'm Burak Yağız Güllü
+<div align="center">
+
+# Burak Yağız Güllü
+
+**Electrical & Electronics Engineering Senior · RF & Microwave Design · Full-Wave EM Simulation · High-Frequency PCB**
+
+[English](README.md) · [Türkçe](README.tr.md)
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/gulluburakyagiz/)
+[![Email](https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:gulluburakyagiz@gmail.com)
+
+</div>
+
+---
 
 Electrical & Electronics Engineering senior at **Çankaya University** (expected Feb 2027), focused on **RF & microwave system design**, **full-wave EM simulation**, and **multi-layer high-frequency PCB design**. Previously an **RF & Systems Engineering Intern at SDT Space & Defence Technologies**, where I modeled a 2.425 GHz dual-stage superheterodyne QPSK receiver front-end and cascaded RF link budgets in Cadence AWR VSS. I also build open-source EDA and hardware automation tooling.
 
-[![LinkedIn](https://img.shields.io/badge/-LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/gulluburakyagiz/)
-[![Email](https://img.shields.io/badge/-Email-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:gulluburakyagiz@gmail.com)
+## Featured Hardware & RF Projects
 
-### Featured projects
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/burakygzgll/5.8ghz-2x2-patch-array">
+        <img src="https://raw.githubusercontent.com/burakygzgll/5.8ghz-2x2-patch-array/main/pcb/fab_jlcpcb/Proje1A_3D_Top.png" alt="5.8 GHz 2x2 Microstrip Patch Antenna Array 3D PCB" width="100%" />
+      </a>
+      <br />
+      <b><a href="https://github.com/burakygzgll/5.8ghz-2x2-patch-array">5.8 GHz 2×2 Microstrip Patch Antenna Array</a></b>
+      <br />
+      <sub><b>Ansys HFSS · PyAEDT · KiCad 9 (2-Layer ENIG)</b></sub>
+      <br />
+      Corporate-fed 5.8 GHz ISM-band array (<code>S11 = -12.77 dB</code> @ 5.80 GHz; <code>&lt; -10.5 dB</code> across FR-4 <code>εr = 4.2–4.6</code>) + Rogers RO4350B substrate trade-off &amp; fabrication-ready <code>68 × 68 mm</code> RF PCB.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/burakygzgll/fm-superhet-receiver">
+        <img src="https://raw.githubusercontent.com/burakygzgll/fm-superhet-receiver/main/kicad/fab_jlcpcb/Proje1B_3D_Top.png" alt="FM Superheterodyne Receiver 4-Layer PCB" width="100%" />
+      </a>
+      <br />
+      <b><a href="https://github.com/burakygzgll/fm-superhet-receiver">FM Band (88–108 MHz) Superheterodyne Receiver &amp; 24-Bit ADC</a></b>
+      <br />
+      <sub><b>Cadence AWR · LTspice · KiCad 9 (4-Layer) · ESP32-S3</b></sub>
+      <br />
+      Cascaded RF front-end (<code>+13.54 dB</code> gain, <code>S11 &lt; -13.59 dB</code>, <code>48.7 dB</code> image rejection, <code>MAR-6+</code> LNA <code>K &gt; 2.79</code> to 3 GHz), <code>114.6 dB</code> SNR AAF, and 24-bit I2S USB-C live Python FFT streaming.
+    </td>
+  </tr>
+</table>
 
-- **[5.8ghz-2x2-patch-array](https://github.com/burakygzgll/5.8ghz-2x2-patch-array)** — 5.8 GHz 2×2 corporate-fed microstrip patch antenna array simulated in **Ansys HFSS** & **PyAEDT** (`S11 = -12.77 dB` @ 5.80 GHz; `S11 < -10.5 dB` across FR-4 `εr = 4.2–4.6` tolerance sweeps; FR-4 vs. 0.762 mm Rogers RO4350B trade-off), delivered as a fabrication-ready 68 × 68 mm 2-layer ENIG **KiCad** PCB.
-- **[fm-superhet-receiver](https://github.com/burakygzgll/fm-superhet-receiver)** — 88–108 MHz superheterodyne RF front-end & 100 × 80 mm 4-layer mixed-signal **KiCad** PCB (`+13.54 dB` cascaded gain, `S11 < -13.59 dB`, `48.7 dB` image rejection, MAR-6+ LNA with `K > 2.79` to 3 GHz in **Cadence AWR**; 22 kHz OPA1656 anti-aliasing filter at `114.6 dB` SNR in **LTspice**; ESP32-S3 + 24-bit I2S PCM1808 USB-C Python FFT streaming).
-- **[e-komponent-mcp](https://github.com/burakygzgll/e-komponent-mcp)** — Open-source 10-tool **TypeScript** MCP server for automated electronic component search, multi-item BOM cost/stock auditing, and local PDF datasheet pinout extraction.
+### Open-Source EDA & Hardware Tooling
 
-### Technical stack
+- **[e-komponent-mcp](https://github.com/burakygzgll/e-komponent-mcp)** — Open-source 10-tool **TypeScript** MCP server for automated electronic component search, landed TRY pricing, local/Digi-Key stock checks, multi-item BOM costing, and local PDF datasheet pinout extraction.
+
+## Technical Stack
 
 | Domain | Tools & Skills |
-|---|---|
+| :--- | :--- |
 | **EM / RF Simulation & EDA** | Ansys HFSS, PyAEDT, Cadence AWR (Microwave Office, VSS, AXIEM), Altium Designer, KiCad, LTspice, MATLAB / Simulink, Proteus |
 | **RF & Lab Instrumentation** | Vector Network Analyzer (VNA), Vector Signal Analyzer (VSA), Spectrum Analyzer, Oscilloscope, Function Generator, Digital Multimeter |
 | **Programming & Embedded** | Python, C++, MATLAB, TypeScript, Node.js, ESP32-S3, Git |
 
-### Recent public repositories
+## GitHub Activity
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg" />
+    <img height="165" src="assets/stats-light.svg" alt="Burak Yağız Güllü's GitHub Stats" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/langs-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/langs-light.svg" />
+    <img height="165" src="assets/langs-light.svg" alt="Burak Yağız Güllü's Top Languages" />
+  </picture>
+</p>
+
+## Recent Public Repositories
 
 <!-- RECENT-REPOS:START -->
-- **[fm-superhet-receiver](https://github.com/burakygzgll/fm-superhet-receiver)** — 88–108 MHz superheterodyne RF front-end & 4-layer mixed-signal ADC PCB (Cadence AWR, LTspice, KiCad, ESP32-S3) (`Python`)
-- **[5.8ghz-2x2-patch-array](https://github.com/burakygzgll/5.8ghz-2x2-patch-array)** — 5.8 GHz 2×2 corporate-fed microstrip patch antenna array & 2-layer ENIG RF PCB (Ansys HFSS, PyAEDT, KiCad) (`Python`)
-- **[e-komponent-mcp](https://github.com/burakygzgll/e-komponent-mcp)** — Open-source MCP server for electronic component search, BOM checks, and PDF datasheet reading (`TypeScript`) · ★ 3
+- **[e-komponent-mcp](https://github.com/burakygzgll/e-komponent-mcp)** — Open-source Model Context Protocol (MCP) server for e-komponent.com — part search, landed TRY pricing, local/Digi-Key stock, BOM costing & PDF datasheet parsing. (`TypeScript`) · ★ 3
+- **[fm-superhet-receiver](https://github.com/burakygzgll/fm-superhet-receiver)** — 4-layer 88-108 MHz FM superheterodyne receiver & 24-bit I2S ADC PCB (Cadence AWR, LTspice, KiCad 9, MAR-6+, Si5351A, SA605D, OPA1656, ESP32-S3). (`Python`)
+- **[5.8ghz-2x2-patch-array](https://github.com/burakygzgll/5.8ghz-2x2-patch-array)** — 5.8 GHz ISM-band 2x2 corporate-fed microstrip patch antenna array in Ansys HFSS (FR-4 εr tolerance & Rogers RO4350B study) + 2-layer KiCad 9 RF PCB. (`Python`)
 <!-- RECENT-REPOS:END -->
-
-<details>
-  <summary>GitHub stats</summary>
-  <br />
-  <p>
-    <img height="165" src="https://github-readme-stats.vercel.app/api?username=burakygzgll&show_icons=true&hide_border=true&theme=transparent" alt="Burak Yağız Güllü's GitHub stats" />
-    <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=burakygzgll&layout=compact&hide_border=true&theme=transparent" alt="Burak Yağız Güllü's top languages" />
-  </p>
-</details>
 
 ---
 
-<sub>
+<p align="center">
   <a href="https://github.com/burakygzgll/burakygzgll/actions/workflows/update-readme.yml">
     <img src="https://github.com/burakygzgll/burakygzgll/actions/workflows/update-readme.yml/badge.svg" alt="Update README workflow status" align="absmiddle" />
   </a>
   &nbsp;·&nbsp;
-  <!-- LAST-UPDATED:START -->Last synced automatically on 2026-12-01.<!-- LAST-UPDATED:END -->
-</sub>
+  <sub><!-- LAST-UPDATED:START -->Last synced automatically on 2026-12-01.<!-- LAST-UPDATED:END --></sub>
+</p>
