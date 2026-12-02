@@ -86,5 +86,5 @@
     <img src="https://github.com/burakygzgll/burakygzgll/actions/workflows/update-readme.yml/badge.svg" alt="Update README iş akışı durumu" align="absmiddle" />
   </a>
   &nbsp;·&nbsp;
-  <sub><!-- LAST-UPDATED:START -->Son otomatik senkronizasyon: 2026-12-01.<!-- LAST-UPDATED:END --></sub>
+  <sub><!-- LAST-UPDATED:START -->Son otomatik senkronizasyon: 2026-12-02.<!-- LAST-UPDATED:END --></sub>
 </p>
