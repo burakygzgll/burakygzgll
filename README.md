@@ -86,5 +86,5 @@ Electrical & Electronics Engineering senior at **Çankaya University** (expected
     <img src="https://github.com/burakygzgll/burakygzgll/actions/workflows/update-readme.yml/badge.svg" alt="Update README workflow status" align="absmiddle" />
   </a>
   &nbsp;·&nbsp;
-  <sub><!-- LAST-UPDATED:START -->Last synced automatically on 2026-12-02.<!-- LAST-UPDATED:END --></sub>
+  <sub><!-- LAST-UPDATED:START -->Last synced automatically on 2026-12-03.<!-- LAST-UPDATED:END --></sub>
 </p>
