@@ -74,7 +74,7 @@ Electrical & Electronics Engineering senior at **Çankaya University** (expected
 ## Recent Public Repositories
 
 <!-- RECENT-REPOS:START -->
-- **[lightsaber-controller](https://github.com/burakygzgll/lightsaber-controller)** — 4-layer 20x58mm STM32F411 quad-strip NeoPixel lightsaber soundboard with 20A CSD16325Q5 FET, SmoothSwing IMU, MAX98357A audio & USB-C (`Python`)
+- **[lightsaber-controller](https://github.com/burakygzgll/lightsaber-controller)** — 4-layer 20x58mm STM32F411 quad-strip NeoPixel lightsaber soundboard with 20A CSD16325Q5 FET, SmoothSwing IMU, MAX98357A audio & USB-C
 - **[e-komponent-mcp](https://github.com/burakygzgll/e-komponent-mcp)** — Open-source Model Context Protocol (MCP) server for e-komponent.com — part search, landed TRY pricing, local/Digi-Key stock, BOM costing & PDF datasheet parsing. (`TypeScript`) · ★ 3
 - **[fm-superhet-receiver](https://github.com/burakygzgll/fm-superhet-receiver)** — 4-layer 88-108 MHz FM superheterodyne receiver & 24-bit I2S ADC PCB (Cadence AWR, LTspice, KiCad 9, MAR-6+, Si5351A, SA605D, OPA1656, ESP32-S3). (`Python`)
 - **[5.8ghz-2x2-patch-array](https://github.com/burakygzgll/5.8ghz-2x2-patch-array)** — 5.8 GHz ISM-band 2x2 corporate-fed microstrip patch antenna array in Ansys HFSS (FR-4 εr tolerance & Rogers RO4350B study) + 2-layer KiCad 9 RF PCB. (`Python`)
@@ -87,5 +87,5 @@ Electrical & Electronics Engineering senior at **Çankaya University** (expected
     <img src="https://github.com/burakygzgll/burakygzgll/actions/workflows/update-readme.yml/badge.svg" alt="Update README workflow status" align="absmiddle" />
   </a>
   &nbsp;·&nbsp;
-  <sub><!-- LAST-UPDATED:START -->Last synced automatically on 2026-12-04.<!-- LAST-UPDATED:END --></sub>
+  <sub><!-- LAST-UPDATED:START -->Last synced automatically on 2026-12-05.<!-- LAST-UPDATED:END --></sub>
 </p>
