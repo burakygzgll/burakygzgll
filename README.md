@@ -74,7 +74,7 @@ Electrical & Electronics Engineering senior at **Çankaya University** (expected
 ## Recent Public Repositories
 
 <!-- RECENT-REPOS:START -->
-- **[pdf-forge](https://github.com/burakygzgll/pdf-forge)** — Offline-first desktop PDF workbench for TTRPG players, GMs, engineers & researchers — 29 local tools, tabbed Reader & Portal, Windows/macOS/Linux. (`Rust`) · ★ 8
+- **[pdf-forge](https://github.com/burakygzgll/pdf-forge)** — Offline-first desktop PDF workbench for TTRPG players, GMs, engineers & researchers — 29 local tools, tabbed Reader & Portal, Windows/macOS/Linux. (`Rust`) · ★ 11
 - **[lightsaber-controller](https://github.com/burakygzgll/lightsaber-controller)** — 4-layer 20x58mm STM32F411 quad-strip NeoPixel lightsaber soundboard with 20A CSD16325Q5 FET, SmoothSwing IMU, MAX98357A audio & USB-C
 - **[e-komponent-mcp](https://github.com/burakygzgll/e-komponent-mcp)** — Open-source Model Context Protocol (MCP) server for e-komponent.com — part search, landed TRY pricing, local/Digi-Key stock, BOM costing & PDF datasheet parsing. (`TypeScript`) · ★ 4
 - **[fm-superhet-receiver](https://github.com/burakygzgll/fm-superhet-receiver)** — 4-layer 88-108 MHz FM superheterodyne receiver & 24-bit I2S ADC PCB (Cadence AWR, LTspice, KiCad 9, MAR-6+, Si5351A, SA605D, OPA1656, ESP32-S3). (`Python`)
@@ -88,5 +88,5 @@ Electrical & Electronics Engineering senior at **Çankaya University** (expected
     <img src="https://github.com/burakygzgll/burakygzgll/actions/workflows/update-readme.yml/badge.svg" alt="Update README workflow status" align="absmiddle" />
   </a>
   &nbsp;·&nbsp;
-  <sub><!-- LAST-UPDATED:START -->Last synced automatically on 2026-12-31.<!-- LAST-UPDATED:END --></sub>
+  <sub><!-- LAST-UPDATED:START -->Last synced automatically on 2027-01-01.<!-- LAST-UPDATED:END --></sub>
 </p>
